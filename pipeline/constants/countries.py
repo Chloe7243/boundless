@@ -6,8 +6,8 @@ EXTRA_COUNTRIES = {
 }
 
 DISPLAY_NAME_OVERRIDES = {
-    "KOR": "South Korea",
-    "PRK": "North Korea",
-    "COD": "DR Congo",
-    "COG": "Republic of the Congo",
+    "KR": "South Korea",
+    "KP": "North Korea",
+    "CD": "DR Congo",
+    "CG": "Republic of the Congo",
 }

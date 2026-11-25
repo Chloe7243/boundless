@@ -10,21 +10,23 @@ Requirement = Literal[
     "no_admission",
 ]
 
+
 class DestinationRule(TypedDict):
     requirement: Requirement
     max_stay_days: Optional[int]
-    
+
+
 class RawPassportRow(TypedDict):
     Passport: str
-    Destination:str
+    Destination: str
     Requirement: str
 
 
-# {"NGA": {"GHA": {...}}}
+# {"NG": {"GH": {...}}}
 FormattedPassportData = Dict[str, Dict[str, DestinationRule]]
 
 
-def normalise_rquirement(raw:str)-> Optional[DestinationRule]:
+def normalise_rquirement(raw: str) -> Optional[DestinationRule]:
     """
     Turns a raw CSV value into a DestinationRule.
     Returns None for -1 (own country), so the caller can skip it.
@@ -40,20 +42,21 @@ def normalise_rquirement(raw:str)-> Optional[DestinationRule]:
         "eta": "eta",
         "visa free": "visa_free",
         "no admission": "no_admission",
-    } 
-    
+    }
+
     if value not in mapping:
         raise ValueError(f"Unknown requirement value: {raw!r}")
 
     return {"requirement": mapping[value], "max_stay_days": None}
 
-def format_data(data:list[RawPassportRow]) -> FormattedPassportData:
+
+def format_data(data: list[RawPassportRow]) -> FormattedPassportData:
     formatted_data: FormattedPassportData = {}
-    for item  in  data:
+    for item in data:
         passport, destination, requirement = item.values()
-        if requirement == '-1':
+        if requirement == "-1":
             continue
-        formatted_data.setdefault(passport, {})[destination] = normalise_rquirement(requirement)
-        print(iso2_to_name(passport), iso2_to_flag(destination) , iso2_to_name(destination), formatted_data[passport][destination])
+        formatted_data.setdefault(passport, {})[destination] = normalise_rquirement(
+            requirement
+        )
     return formatted_data
-        

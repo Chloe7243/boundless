@@ -23,13 +23,13 @@ RAW (from GitHub CSV, tidy format):
 
     Example row:
         Passport,Destination,Requirement
-        Nigeria,Ghana,90
+        NG,GH,90
 
 FORMATTED (what this script produces):
     Nested dict keyed by passport, then destination:
         {
-            "NGA": {
-                "GHA": {"requirement": "visa_free", "max_stay_days": 90},
+            "NG": {
+                "GH": {"requirement": "visa_free", "max_stay_days": 90},
             },
         }
 

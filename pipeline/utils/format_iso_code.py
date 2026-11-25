@@ -4,7 +4,7 @@ from constants.countries import EXTRA_COUNTRIES
 def iso2_to_name(iso2_code:str) -> str:
     country = pycountry.countries.get(alpha_2=iso2_code)
     if iso2_code in EXTRA_COUNTRIES:
-            return EXTRA_COUNTRIES[iso2_code]
+        return EXTRA_COUNTRIES[iso2_code]["name"]
     if country is None:
         raise ValueError(f"Unknown ISO2 code: {iso2_code!r}")
     return country.name
